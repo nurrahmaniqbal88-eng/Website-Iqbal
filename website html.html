@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iqbal Store - Kaos Premium</title>
+    <link rel="stylesheet" href="web.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <nav class="navbar">
+            <div class="nav-container">
+                <div class="logo">
+                    <h2><i class="fas fa-tshirt"></i> Iqbal Store</h2>
+                </div>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#products" class="nav-link">Produk</a></li>
+                    <li><a href="#about" class="nav-link">Tentang</a></li>
+                    <li><a href="#contact" class="nav-link">Kontak</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <i class="fas fa-shopping-cart" id="cartIcon"></i>
+                    <span id="cartCount">0</span>
+                </div>
+                <div class="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Kaos Premium <span class="highlight">Iqbal Nurrahman Nashrullah</span></h1>
+            <p>Kualitas terbaik dengan desain eksklusif. Kenakan gaya yang mencerminkan kepribadianmu!</p>
+            <button class="cta-btn" onclick="scrollToProducts()">Belanja Sekarang</button>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section id="products" class="products">
+        <div class="container">
+            <h2 class="section-title">Produk Unggulan</h2>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products akan dimuat oleh JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Keranjang Belanja</h3>
+                <span class="close" onclick="closeCart()">&times;</span>
+            </div>
+            <div id="cartItems" class="cart-items">
+                <!-- Cart items akan dimuat oleh JavaScript -->
+            </div>
+            <div class="cart-total">
+                <h4>Total: <span id="cartTotal">Rp 0</span></h4>
+            </div>
+            <button class="checkout-btn" onclick="checkout()">Checkout</button>
+        </div>
+    </div>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Tentang Iqbal Store</h2>
+            <p>Iqbal Nurrahman Nashrullah hadir untuk memenuhi kebutuhan fashion Anda dengan kaos-kaos berkualitas premium. Setiap desain dibuat dengan penuh cinta dan perhatian terhadap detail.</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Kami</h2>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-whatsapp"></i>
+                    <div>
+                        <h4>WhatsApp</h4>
+                        <p>082246222292</p>
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <div>
+                        <h4>Email</h4>
+                        <p>nurrahmaniqbal88@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 Iqbal Nurrahman Nashrullah.</p>
+        </div>
+    </footer>
+
+    <script src="web.js"></script>
+</body>
+</html>

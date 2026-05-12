@@ -1,0 +1,253 @@
+// Data produk
+const products = [
+    {
+        id: 1,
+        name: "Kaos Putih Polos",
+        price: 150000,
+        image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=250&fit=crop",
+        category: "Adventure"
+    },
+    {
+        id: 2,
+        name: "Kaos Streetwear",
+        price: 175000,
+        image: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=400&h=250&fit=crop",
+        category: "Streetwear"
+    },
+    {
+        id: 3,
+        name: "Kaos Minimalis",
+        price: 125000,
+        image: "https://images.unsplash.com/photo-1523205771623-e0faa4d2813d?w=400&h=250&fit=crop",
+        category: "Minimalis"
+    },
+    {
+        id: 4,
+        name: "Kaos Gaming",
+        price: 200000,
+        image: "https://images.unsplash.com/photo-1612865547334-09cb8cb455da?w=400&h=250&fit=crop",
+        category: "Gaming"
+    },
+    {
+        id: 5,
+        name: "Kaos Music",
+        price: 160000,
+        image: "https://images.unsplash.com/photo-1574179208501-10a88aa72948?w=400&h=250&fit=crop",
+        category: "Music"
+    },
+    {
+        id: 6,
+        name: "Kaos Vintage",
+        price: 180000,
+        image: "https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&h=250&fit=crop",
+        category: "Vintage"
+    }
+];
+
+// State aplikasi
+let cart = [];
+
+// DOM Elements
+const productsGrid = document.getElementById('productsGrid');
+const cartIcon = document.getElementById('cartIcon');
+const cartCount = document.getElementById('cartCount');
+const cartModal = document.getElementById('cartModal');
+const cartItems = document.getElementById('cartItems');
+const cartTotal = document.getElementById('cartTotal');
+
+// Initialize aplikasi
+document.addEventListener('DOMContentLoaded', function() {
+    renderProducts();
+    updateCartUI();
+    
+    // Event listeners
+    cartIcon.addEventListener('click', openCart);
+    
+    // Navbar mobile
+    const hamburger = document.querySelector('.hamburger');
+    const navMenu = document.querySelector('.nav-menu');
+    
+    hamburger.addEventListener('click', () => {
+        hamburger.classList.toggle('active');
+        navMenu.classList.toggle('active');
+    });
+    
+    // Close mobile menu when clicking on a link
+    document.querySelectorAll('.nav-link').forEach(link => {
+        link.addEventListener('click', () => {
+            hamburger.classList.remove('active');
+            navMenu.classList.remove('active');
+        });
+    });
+});
+
+// Render produk
+function renderProducts() {
+    productsGrid.innerHTML = '';
+    products.forEach(product => {
+        const productCard = document.createElement('div');
+        productCard.className = 'product-card';
+        productCard.innerHTML = `
+            <img src="${product.image}" alt="${product.name}" class="product-image">
+            <div class="product-info">
+                <h3>${product.name}</h3>
+                <div class="product-price">Rp ${formatRupiah(product.price)}</div>
+                <button class="add-to-cart" onclick="addToCart(${product.id})">
+                    <i class="fas fa-shopping-cart"></i> Tambah ke Keranjang
+                </button>
+            </div>
+        `;
+        productsGrid.appendChild(productCard);
+    });
+}
+
+// Tambah ke keranjang
+function addToCart(productId) {
+    const product = products.find(p => p.id === productId);
+    const existingItem = cart.find(item => item.id === productId);
+    
+    if (existingItem) {
+        existingItem.quantity += 1;
+    } else {
+        cart.push({ ...product, quantity: 1 });
+    }
+    
+    updateCartUI();
+    showNotification('Ditambahkan ke keranjang!');
+}
+
+// Update UI keranjang
+function updateCartUI() {
+    const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+    cartCount.textContent = totalItems;
+    
+    const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    cartTotal.textContent = `Rp ${formatRupiah(totalPrice)}`;
+}
+
+// Format Rupiah
+function formatRupiah(number) {
+    return new Intl.NumberFormat('id-ID', {
+        style: 'currency',
+        currency: 'IDR',
+        minimumFractionDigits: 0
+    }).format(number).replace('Rp', 'Rp ');
+}
+
+// Buka keranjang
+function openCart() {
+    renderCartItems();
+    cartModal.style.display = 'block';
+}
+
+// Tutup keranjang
+function closeCart() {
+    cartModal.style.display = 'none';
+}
+
+// Render item keranjang
+function renderCartItems() {
+    if (cart.length === 0) {
+        cartItems.innerHTML = '<p style="text-align: center; color: #666;">Keranjang kosong</p>';
+        return;
+    }
+    
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+            <img src="${item.image}" alt="${item.name}">
+            <div class="cart-item-info">
+                <h4>${item.name}</h4>
+                <p>Rp ${formatRupiah(item.price)}</p>
+                <div class="quantity-controls">
+                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, -1)">-</button>
+                    <span>${item.quantity}</span>
+                    <button class="quantity-btn" onclick="updateQuantity(${item.id}, 1)">+</button>
+                </div>
+            </div>
+            <button class="remove-item" onclick="removeFromCart(${item.id})">Hapus</button>
+        </div>
+    `).join('');
+}
+
+// Update quantity
+function updateQuantity(productId, change) {
+    const item = cart.find(item => item.id === productId);
+    if (item) {
+        item.quantity += change;
+        if (item.quantity <= 0) {
+            removeFromCart(productId);
+        } else {
+            updateCartUI();
+            renderCartItems();
+        }
+    }
+}
+
+// Hapus dari keranjang
+function removeFromCart(productId) {
+    cart = cart.filter(item => item.id !== productId);
+    updateCartUI();
+    renderCartItems();
+}
+
+// Checkout
+function checkout() {
+    if (cart.length === 0) {
+        alert('Keranjang kosong!');
+        return;
+    }
+    
+    alert(`Terima kasih! Total pembelian: Rp ${cartTotal.textContent}\nSilakan hubungi WhatsApp untuk konfirmasi pesanan.`);
+    cart = [];
+    updateCartUI();
+    closeCart();
+    renderCartItems();
+}
+
+// Scroll ke produk
+function scrollToProducts() {
+    document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}
+
+// Notification
+function showNotification(message) {
+    const notification = document.createElement('div');
+    notification.style.cssText = `
+        position: fixed;
+        top: 100px;
+        right: 20px;
+        background: #27ae60;
+        color: white;
+        padding: 15px 20px;
+        border-radius: 8px;
+        z-index: 3000;
+        animation: slideIn 0.3s ease;
+    `;
+    notification.textContent = message;
+    document.body.appendChild(notification);
+    
+    setTimeout(() => {
+        notification.remove();
+    }, 3000);
+}
+
+// Tutup modal saat klik di luar
+window.onclick = function(event) {
+    if (event.target === cartModal) {
+        closeCart();
+    }
+}
+
+// Smooth scrolling untuk nav links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+    });
+});
